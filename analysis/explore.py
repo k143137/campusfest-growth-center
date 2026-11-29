@@ -1,0 +1,17 @@
+import pandas as pd, sys
+pd.set_option('display.width',250); pd.set_option('display.max_rows',300)
+x=pd.read_excel('data/original/Attendee_Dataset.xlsx',sheet_name=None)
+def info(name,idcol):
+    df=x[name]; d=df.duplicated().sum(); di=df[idcol].duplicated().sum()
+    print(f'{name}: rows={len(df)} exact_dups={d} id_dups={di} id_nulls={df[idcol].isna().sum()}')
+info('Daily Marketing','activity_id'); info('People','person_id'); info('Interest and Engagement','interaction_id')
+info('Registrations','registration_id'); info('Registration History','history_id'); info('Check-ins','event_id')
+p=x['People']; print(p.person_type.value_counts()); print(p.first_touch_source.value_counts(dropna=False)); print(p.groupby(['person_type','first_touch_source']).size())
+print(p.first_campaign_name.value_counts(dropna=False))
+ie=x['Interest and Engagement'].drop_duplicates('interaction_id'); print(ie.event_type.value_counts()); print(ie.groupby(['campaign_name','event_type']).size().unstack(fill_value=0))
+rh=x['Registration History'].drop_duplicates('history_id'); print(rh.status.value_counts())
+c=x['Check-ins'].drop_duplicates('event_id'); print(c.groupby(['result','verification','source']).size()); print(c.campaign_name.value_counts(dropna=False))
+print(c.occurred_at.astype(str).str[:10].value_counts().sort_index())
+d=x['Daily Marketing'].drop_duplicates('activity_id'); print(d.groupby('campaign_name')[['impressions','clicks','reported_reach','landing_page_sessions','registration_starts','marketing_spend_inr']].sum()); print(d.platform.value_counts()); print(d[d.marketing_spend_inr<0].shape, d.activity_date.min(), d.activity_date.max())
+print(x['Registrations'].registered_at.min(), x['Registrations'].registered_at.max())
+print(x['Daily Marketing'].dtypes); print(x['Check-ins'].head(3).to_string())

@@ -1,0 +1,136 @@
+{
+ "base_channels": [
+  {
+   "channel": "College Partnerships",
+   "leads": 1000,
+   "cpl": 79.0,
+   "spend": 79023,
+   "lead_to_reg": 0.9,
+   "show_rate": 0.856,
+   "regs": 900,
+   "visitors": 770
+  },
+  {
+   "channel": "Campus Ambassadors",
+   "leads": 850,
+   "cpl": 79.1,
+   "spend": 67214,
+   "lead_to_reg": 0.867,
+   "show_rate": 0.75,
+   "regs": 737,
+   "visitors": 552
+  },
+  {
+   "channel": "Student Referrals",
+   "leads": 700,
+   "cpl": 55.9,
+   "spend": 39118,
+   "lead_to_reg": 0.854,
+   "show_rate": 0.786,
+   "regs": 598,
+   "visitors": 470
+  },
+  {
+   "channel": "Organic Search",
+   "leads": 400,
+   "cpl": 54.0,
+   "spend": 21611,
+   "lead_to_reg": 0.862,
+   "show_rate": 0.78,
+   "regs": 345,
+   "visitors": 269
+  },
+  {
+   "channel": "Community Groups",
+   "leads": 350,
+   "cpl": 72.0,
+   "spend": 25200,
+   "lead_to_reg": 0.8,
+   "show_rate": 0.825,
+   "regs": 280,
+   "visitors": 231
+  },
+  {
+   "channel": "Paid Social",
+   "leads": 480,
+   "cpl": 76.0,
+   "spend": 36483,
+   "lead_to_reg": 0.708,
+   "show_rate": 0.5,
+   "regs": 340,
+   "visitors": 170
+  },
+  {
+   "channel": "Creator Partners",
+   "leads": 250,
+   "cpl": 95.1,
+   "spend": 23785,
+   "lead_to_reg": 0.714,
+   "show_rate": 0.5,
+   "regs": 179,
+   "visitors": 89
+  }
+ ],
+ "base": {
+  "spend": 292434,
+  "leads": 4030,
+  "regs": 3379,
+  "visitors": 2676,
+  "cpv": 109.3
+ },
+ "bets": [
+  [
+   "S1 Club Quota",
+   45000,
+   385
+  ],
+  [
+   "S2 Show-up Engine",
+   25000,
+   250
+  ],
+  [
+   "S3 Squad Pass referrals",
+   30000,
+   226
+  ],
+  [
+   "S4 Form-completion recovery",
+   10000,
+   146
+  ],
+  [
+   "S5 Walk-in + Day-2 friend pass",
+   25000,
+   175
+  ]
+ ],
+ "bet_budget": 135000,
+ "cut_saving": 32095,
+ "cut_visitor_loss": 138,
+ "stretch": {
+  "leads": 4557,
+  "spend": 395339,
+  "visitors": 3720,
+  "regs": 4089,
+  "cpv": 106.3
+ },
+ "capacity": {
+  "day1_expected": 2595,
+  "cap_per_day": 3500,
+  "max_uniques_at_cap": 5017,
+  "visitor_days": 5036,
+  "peak_hour": 827,
+  "scanner_lanes_needed": 6
+ },
+ "show_base": 0.755,
+ "gap_close": 0.25,
+ "s3_leads": 337,
+ "actual_2025": {
+  "visitors": 2050,
+  "regs": 2800,
+  "leads": 3625,
+  "spend": 274000,
+  "cpv": 133.7
+ }
+}
