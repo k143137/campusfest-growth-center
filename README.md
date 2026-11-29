@@ -7,7 +7,7 @@
 | Deliverable | Where |
 |---|---|
 | 3-slide strategy PDF | `docs/Growth_Strategy_3_Slides.pdf` (source: `docs/slides.html`) |
-| Working product (dashboard + campaign/task manager + AI copilot) | this folder. Deploy link: **[add your Vercel URL]** |
+| Working product (dashboard + campaign/task manager + AI copilot) | this folder. Deploy link: **https://campusfest-growth-center-neon.vercel.app** |
 | Analysis and model code | `analysis/*.py` |
 | Original dataset (for chatbot testing) | `data/original/Attendee_Dataset.xlsx` (bundled as `data/seed.json`) |
 
