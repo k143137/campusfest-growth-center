@@ -96,17 +96,36 @@ Code: `analysis/model_2026.py` → `model_2026.json`, then `analysis/build_plan.
 | S5 Walk-in + Day-2 pass | walk-ins 125 → 300 | 175 | ₹25k |
 | Funding cuts | Paid Social 480→300 leads, Creators 250→120 | −138 | −₹32k |
 
-2,676 + 385 + 250 + 226 + 146 + 175 − 138 = **3,720**. Spend = 2,92,434 + 1,35,000 − 32,095 = ₹3,95,339.
+2,676 + 385 + 250 + 226 + 146 + 175 − 138 = **3,720**. Spend = 2,92,434 + 1,35,000 − 32,095 = ₹3,95,339. The extra ₹1.03L over the base case buys +1,044 attendees, about ₹99 per extra attendee (2025 average: ₹134).
+
+**Sensitivity (does the target survive bad assumptions?).** I re-ran the same model logic with the three most uncertain assumptions moved one at a time, then all together. The re-run reproduces the base and stretch numbers above exactly at the planned values.
+
+| Assumption (planned value) | Range tested | Base attendees | Stretch attendees | Stretch spend |
+|---|---|---|---|---|
+| CPL elasticity (0.35) | 0.2 – 0.7 | 2,676 (no change) | 3,720 (no change) | ₹3.85L – ₹4.30L |
+| Show-up gap closed by S2 (25%) | 10% – 35% | 2,676 | 3,586 – 3,809 | ₹3.95L |
+| Walk-ins with S5 (300) | 125 – 300 | 2,676 | 3,545 – 3,720 | ₹3.95L |
+| All three at their worst | 0.5 · 10% · 125 | 2,676 | **3,411** | ₹4.08L (₹120 / attendee) |
+
+- Elasticity only changes cost, because volumes are planned in leads. Doubling a channel's leads raises its CPL by 15% at 0.2, 27% at 0.35 and 62% at 0.7. Base-case spend ranges from ₹2.82L to ₹3.24L; at 0.5 it is ₹3.04L, 1% over the ₹3.0L budget. So if early CPLs come in high, we trim Ambassador volume first.
+- Even with every assumption at its worst, the stretch case is +66% vs 2025 and cheaper per attendee (₹120 vs ₹134).
+- To reproduce, change `ELASTICITY`, `GAP_CLOSE` or `walkins` in `analysis/model_2026.py` and re-run it.
 
 **Capacity check (A: venue cap 3,500 uniques per day).** In 2025, Day-1 uniques were 69.8% of all uniques, so the ceiling is ≈ 5,017. The stretch case puts 2,595 on Day-1. Scaling the 2025 peak hour (456 admissions) to the stretch volume gives 827 per hour, which needs 6 scanner lanes at about 150 per hour each.
 
 **Prioritisation framework.** Score = 0.5 × expected incremental visitors (impact × confidence, normalised) + 0.3 × confidence-adjusted visitors per ₹1k (normalised) + 0.2 × speed-to-signal / independence (1–5).
 Result: S1 0.90 > S2 0.69 > S4 0.62 > S3 0.53 > S5 0.31.
 Confidence values (0.8 / 0.6 / 0.5 / 0.6 / 0.4) and speed scores are judgement calls.
+Why these weights: impact gets half the weight because the goal is attendees, not efficiency. Efficiency (attendees per ₹1k) gets 0.3 because the budget is fixed. Speed-to-signal gets 0.2 because a fest happens once a year, so bets that show a result in weeks 1–2 leave time to re-allocate. Confidence follows evidence strength: S1 scales the best 2025 channel (0.8); S5's kiosks and Day-2 pass have no 2025 precedent (0.4).
 
 **Thresholds** (slide 3, and in the app) are anchored on 2025 baselines: ₹97 median cost per visitor, 89% confirm rate, 77% confirmed show-up, ₹137 Paid Social CPR.
 
-**City research:** Bengaluru Urban has the most colleges of any Indian district: 1,148 (AISHE 2023-24) and 1,106 (AISHE 2021-22). Sources: [Deccan Herald](https://www.deccanherald.com/india/bangalore-urban-district-tops-list-with-highest-number-of-colleges-1186213.html), [Siasat](https://www.siasat.com/no-of-colleges-in-each-district-in-india-know-where-hyderabad-stands-2965076). Check the AISHE portal for official figures.
+**City research (Bengaluru), and how it changes the plan:**
+- **Most colleges of any Indian district:** 1,148 (AISHE 2023-24) and 1,106 (AISHE 2021-22). This gives the club channel the most room to grow. Sources: [Deccan Herald](https://www.deccanherald.com/india/bangalore-urban-district-tops-list-with-highest-number-of-colleges-1186213.html), [Siasat](https://www.siasat.com/no-of-colleges-in-each-district-in-india-know-where-hyderabad-stands-2965076).
+- **Colleges are small:** Karnataka averages 433 students per college vs 670 nationally, and has 69 colleges per lakh people aged 18–23, the highest in India (AISHE 2023-24). Club Quota therefore targets many clubs rather than a few big campuses. Source: [Deccan Herald](https://www.deccanherald.com/education/karnataka-continues-to-record-highest-college-density-in-india-past-5-years-aishe-report-4067791).
+- **April is peak summer heat in Bengaluru:** IMD's long-term April average high is 34.1°C (April 2026 averaged 35.2°C). The plan uses shaded zones, an evening-weighted line-up and water points; heat is listed as a walk-in risk. Source: [Deccan Herald](https://www.deccanherald.com/india/karnataka/bengaluru/april-2026-a-month-of-sharp-weather-swings-for-bengaluru-3987056).
+- **Competing college fests in the same window:** for example, PES University's Aatmatrisha (3–4 Apr 2026) and Presidency University's Invincia (10–11 Apr 2026); CampusFest 2025 ran on 12–13 Apr. Hence the week-3 gate to lock club commitments early. Sources: [Internshala listing](https://internshala.com/competitions/aatmatrisha-2026/), [District listing](https://www.district.in/events/invincia-2026-apr11-2026-buy-tickets).
+- Check the AISHE portal (aishe.gov.in) for official figures, and confirm 2027 fest dates with each college.
 
 **Simulated (not from the dataset), and labelled in the UI:** per-campaign planned budgets (a split of ₹3L), per-campaign targets, campaign statuses, and the 8 seed tasks. All 2026 volumes are assumptions.
 
@@ -115,7 +134,7 @@ Confidence values (0.8 / 0.6 / 0.5 / 0.6 / 0.4) and speed scores are judgement c
 ## 4. Architecture
 
 ```
-growth-center/
+campusfest-growth-center/
   index.html          single page, no build step (Chart.js + SheetJS from cdnjs)
   css/styles.css      light/dark theme, responsive
   js/engine.js        metric engine: snapshot, series, diagnose, recommend, simulate, query
@@ -141,12 +160,13 @@ The dashboard and the copilot share one engine, so they can never disagree. When
 
 **Local**
 ```bash
-cd growth-center
+git clone https://github.com/k143137/campusfest-growth-center.git
+cd campusfest-growth-center
 echo "GEMINI_API_KEY=your_key" > .env      # gitignored; serve.py loads it (or paste a key in ⚙ Copilot settings)
 python3 serve.py
 # open http://localhost:8000
 ```
-**Deploy (free):** push `growth-center/` to GitHub → import into Vercel (framework: Other, no build command) → add the env var `GEMINI_API_KEY` (optionally `GEMINI_MODEL`). Vercel serves the static files and `api/chat.py` automatically.
+**Deploy (free):** push this repository to GitHub → import into Vercel (framework: Other, no build command) → add the env var `GEMINI_API_KEY` (optionally `GEMINI_MODEL`). Vercel serves the static files and `api/chat.py` automatically.
 Get a free key at https://aistudio.google.com/apikey. Default model is `gemini-3.5-flash-lite` (≈1–10 s per answer). On the free tier, `gemini-3.5-flash` / `3.6-flash` took 20–45 s per call in testing, so they are optional in ⚙ settings. `vercel.json` raises the function timeout to 60 s.
 
 **Testing with changed data:** use ⛁ Data to edit rows, change targets or upload a modified workbook with the same sheet names. Use "Reset to original data" to restore.
