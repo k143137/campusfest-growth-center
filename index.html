@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusFest Growth Center</title>
+<meta name="description" content="Attendee-growth command center: funnel analytics, campaign & task management and an embedded AI growth analyst.">
+<link rel="stylesheet" href="css/styles.css?v=3">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">CampusFest Growth Center<small>Challenge A · Attendee Growth · command center</small></div>
+    <div class="datebox" title="Every metric is a snapshot at the end of this day (IST). No later outcome leaks into an earlier snapshot.">
+      <span class="small muted">As of</span>
+      <input type="range" id="dateRange" min="0" max="95" step="1">
+      <input type="date" id="datePick">
+    </div>
+    <span id="targetPill" class="pill info"></span>
+    <span id="dataPill" class="pill"></span>
+    <div class="spacer"></div>
+    <button class="btn" id="themeBtn" title="Toggle theme">◐</button>
+    <button class="btn primary" id="cpToggle">✦ AI Copilot</button>
+  </header>
+  <nav id="nav">
+    <div class="sec">Measure</div>
+    <button data-tab="overview" class="on">▦ Overview</button>
+    <button data-tab="campaigns">◎ Campaigns</button>
+    <div class="sec">Diagnose & decide</div>
+    <button data-tab="diagnose">⚕ Diagnose</button>
+    <button data-tab="decide">⚖ Decide</button>
+    <div class="sec">Execute</div>
+    <button data-tab="execute">☑ Campaigns & Tasks</button>
+    <button data-tab="data">⛁ Data</button>
+    <div class="sec">Strategy</div>
+    <button data-tab="plan">➚ 2026 Plan</button>
+  </nav>
+  <main id="main"><p class="muted">Loading data…</p></main>
+  <aside class="copilot" id="copilot">
+    <div class="cp-head"><b>✦ AI Growth Analyst</b><button class="btn sm" id="cpClear" title="Clear chat">Clear</button><button class="btn sm" id="cpSettings" title="Copilot settings">⚙</button><button class="btn sm" id="cpClose">✕</button></div>
+    <div class="cp-msgs" id="cpMsgs"></div>
+    <div class="cp-input">
+      <div class="chips" id="cpChips"></div>
+      <textarea class="in" id="cpText" placeholder="Ask about funnel, campaigns, budget, tasks… (Enter to send)"></textarea>
+      <div class="row"><span class="small muted" id="cpStatus"></span><div class="spacer" style="flex:1"></div><button class="btn primary" id="cpSend">Send</button></div>
+    </div>
+  </aside>
+</div>
+<script src="js/engine.js?v=3"></script>
+<script src="js/store.js?v=3"></script>
+<script src="js/plan2026.js?v=3"></script>
+<script src="js/copilot.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>
